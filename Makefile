@@ -19,7 +19,10 @@ endif
 endif
 endif
 
-.PHONY: format lint test check pre-pr
+.PHONY: document format lint test check pre-pr
+
+document:
+	Rscript -e "devtools::document()"
 
 format:
 	Rscript -e "styler::style_pkg()"
@@ -36,4 +39,4 @@ test:
 check:
 	Rscript -e "devtools::check(error_on = 'warning', args = '--no-manual')"
 
-pre-pr: format lint test
+pre-pr: document format lint test
