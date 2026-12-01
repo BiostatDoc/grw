@@ -1,0 +1,15 @@
+Package: grw
+Title: What the Package Does (One Line, Title Case)
+Version: 0.0.0.9000
+Authors@R: 
+    person("James W.", "Hardin", email = "jhardin@sc.edu", role = c("aut", "cre"))
+Description: What the package does, in one paragraph.
+License: GPL (>= 3)
+URL: https://github.com/BiostatDoc/grw
+BugReports: https://github.com/BiostatDoc/grw/issues
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Depends: R (>= 4.1.0)
+Suggests: 
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
