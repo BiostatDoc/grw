@@ -15,7 +15,7 @@ join_first_split_tag <- function(paragraph) {
 
   texts <- xml2::xml_text(pieces)
   full <- paste(texts, collapse = "")
-  found <- gregexpr(tag_pattern, full, perl = TRUE)[[1]]
+  found <- gregexpr(fill_pattern, full, perl = TRUE)[[1]]
   if (found[[1]] == -1) {
     return(FALSE)
   }
