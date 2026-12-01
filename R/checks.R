@@ -14,3 +14,36 @@ check_whole_number <- function(
   }
   invisible(x)
 }
+
+check_columns <- function(table, required, sheet, call = rlang::caller_env()) {
+  missing <- setdiff(required, names(table))
+  if (length(missing) > 0) {
+    cli::cli_abort(
+      "Sheet {.val {sheet}} is missing {cli::qty(length(missing))}column{?s} {.val {missing}}.",
+      call = call
+    )
+  }
+}
+
+check_keys <- function(keys, sheet, column, call = rlang::caller_env()) {
+  blank_rows <- which(is.na(keys)) + 1
+  if (length(blank_rows) > 0) {
+    cli::cli_abort(
+      paste(
+        "Sheet {.val {sheet}} has a blank {.field {column}}",
+        "in {cli::qty(length(blank_rows))}row{?s} {blank_rows}."
+      ),
+      call = call
+    )
+  }
+  duplicated_keys <- unique(keys[duplicated(keys)])
+  if (length(duplicated_keys) > 0) {
+    cli::cli_abort(
+      paste(
+        "Sheet {.val {sheet}} has duplicate {.field {column}}",
+        "{cli::qty(length(duplicated_keys))}value{?s} {.val {duplicated_keys}}."
+      ),
+      call = call
+    )
+  }
+}

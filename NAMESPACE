@@ -3,4 +3,5 @@
 export(format_value)
 export(grw_version)
 export(previous_period)
+export(read_study_workbook)
 export(report_period)
