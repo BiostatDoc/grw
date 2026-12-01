@@ -11,3 +11,11 @@ example_metrics <- function(rc, period) {
   sys.source(example_file("metrics.R"), envir = metrics_env)
   metrics_env$study_metrics(rc, period)
 }
+
+local_example_study <- function(env = parent.frame()) {
+  dir <- withr::local_tempdir(.local_envir = env)
+  example <- system.file("example-study", package = "grw", mustWork = TRUE)
+  files <- list.files(example, full.names = TRUE)
+  file.copy(files, dir)
+  dir
+}
