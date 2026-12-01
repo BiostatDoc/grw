@@ -12,11 +12,13 @@ Roxygen: list(markdown = TRUE)
 Depends: R (>= 4.1.0)
 Imports: 
     cli,
+    officer,
     purrr,
     readxl,
     REDCapR,
     rlang,
-    tibble
+    tibble,
+    xml2
 Suggests: 
     openxlsx,
     testthat (>= 3.0.0),
