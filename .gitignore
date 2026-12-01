@@ -1,0 +1,14 @@
+.claude/worktrees/
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+.Renviron
+.env
+renv/library/
+renv/staging/
+renv/local/
+inst/doc
+*.tar.gz
+*.Rcheck/

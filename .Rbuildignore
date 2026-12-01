@@ -1,0 +1,10 @@
+^Makefile$
+^\.lintr$
+^renv$
+^renv\.lock$
+^\.Rprofile$
+^\.github$
+^\.claude$
+^LICENSE$
+^.*\.Rproj$
+^\.Rproj\.user$
