@@ -61,6 +61,7 @@ Jira cards in project GRW; each card is one pull request.
 | GRW-8 | Snapshots and `flag_red()` | Done | #10 |
 | GRW-9 | Made-up example study in `inst/example-study/` | Done | #11 |
 | GRW-10 | `grw_render()` orchestrator, end-to-end test, README usage | Done | #13 |
+| GRW-19 | `fetch_redcap()` exports data access groups; `study_metrics()` can receive the workbook | To do | |
 
 Scaffold and tooling: PR #1 (package scaffold) and PR #2 (man pages and `document` step in
 `make pre-pr`).
@@ -88,10 +89,17 @@ be regenerated if the original changes; its tag list is saved next to it.
 |---|---|---|
 | GRW-11 | Retag the study's Word template into one `template.docx` that follows the tag rules above | Done |
 | GRW-12 | Build the study's `study.xlsx` from its existing settings | To do |
-| GRW-13 to GRW-18 | The study's `metrics.R`, one card per report section | Not yet written |
+| GRW-13 | Study `metrics.R` setup, shared helpers, made-up test data, screen failures | To do (after GRW-19) |
+| GRW-14 | Sites and enrollment | To do |
+| GRW-15 | Summary metrics and off study | To do |
+| GRW-16 | Visit metrics and first/last participant | To do |
+| GRW-17 | Adverse events | To do (waits on REDCap form changes) |
+| GRW-18 | Protocol deviations | To do (waits on a new REDCap field) |
 
-GRW-13 to GRW-18 wait on answers from the study's REDCap manager to the open questions in
-the metric definitions draft.
+The REDCap manager answered the open questions on 2026-12-01; the metric definitions draft
+holds the agreed rules. GRW-17 and GRW-18 wait on REDCap form changes. Values typed by hand
+that the metrics read (such as anticipated dates and IRB report dates) live in table sheets,
+so the render does not warn about them as unused values.
 
 ## Open questions not yet answered
 
