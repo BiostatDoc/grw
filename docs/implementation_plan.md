@@ -60,38 +60,32 @@ Jira cards in project GRW; each card is one pull request.
 | GRW-7 | `expand_repeating_rows()` for repeating table rows | Done | #9 |
 | GRW-8 | Snapshots and `flag_red()` | Done | #10 |
 | GRW-9 | Made-up example study in `inst/example-study/` | Done | #11 |
-| GRW-10 | `grw_render()` orchestrator, end-to-end test, README usage | To do | |
+| GRW-10 | `grw_render()` orchestrator, end-to-end test, README usage | Done | #13 |
 
 Scaffold and tooling: PR #1 (package scaffold) and PR #2 (man pages and `document` step in
 `make pre-pr`).
 
-### GRW-10 notes carried from earlier cards
+### How `grw_render()` behaves
 
-- Tests that expect English dates set `withr::local_locale(c(LC_TIME = "C"))`.
-- `find_tags()` joins split tags in the document it is given; only the body is filled.
-- Leave expanded row values and color-only workbook keys out of the "values not used by any
-  tag" warning, and drop `date_format` from the values.
-- After `expand_repeating_rows()`, any `{{TABLE.field}}` tag still in the document is outside
-  a table row and is an error.
-- Pass `flag_red()` and `write_snapshot()` a character vector with a unique, non-blank name
-  for every value; build `red` with a name for every value.
-- Copy the example study with `system.file("example-study", package = "grw")` and reuse the
-  helpers in `tests/testthat/helper-example-study.R`.
-- Example study expectations: June 2026 gives 7 enrolled to date and 2 this month; May 2026
-  gives 5 and 1. Rendering May then June from the same CSV turns PERIOD_LABEL,
-  ENROLLED_CUM, ENROLLED_MONTH and the new AE row red.
-- The "metric overrides a workbook value" test needs a modified copy of `metrics.R`.
-- The README explains that snapshots hold report text, stay outside git, and should not be
-  edited in Excel.
+- `metrics.R` is loaded and checked before REDCap is downloaded. A study's `.Renviron` is read
+  only while downloading and removed again afterwards.
+- Metric values and tables replace workbook ones with the same name, with a warning.
+- A template tag with no value, or a `{{TABLE.field}}` tag outside a table row, stops the run.
+  Values no tag uses give a warning; workbook keys that only set a color are not counted.
+- Only the template's tags and the expanded rows go into the report and the snapshot.
+- The report can't be written over the study's own files; a missing output folder is created.
+- The default report is `<study_dir>/output/<study folder name>_YYYY-MM.docx`.
 
 ## Study cards (private study folder)
 
 These cards work in the private study folder, not in this repo, so they have no pull request.
+`grw_render()` stops on any tag with no value, so a full study render needs GRW-13 to GRW-18;
+until then GRW-11 and GRW-12 are checked with `find_tags()` and `read_study_workbook()`.
 
 | Card | What it covers | Status |
 |---|---|---|
-| GRW-11 | Retag the study's Word template into one `template.docx` that follows the tag rules above | To do (after GRW-10) |
-| GRW-12 | Build the study's `study.xlsx` from its existing settings | To do (after GRW-10) |
+| GRW-11 | Retag the study's Word template into one `template.docx` that follows the tag rules above | To do |
+| GRW-12 | Build the study's `study.xlsx` from its existing settings | To do |
 | GRW-13 to GRW-18 | The study's `metrics.R`, one card per report section | Not yet written |
 
 GRW-13 to GRW-18 wait on answers from the study's REDCap manager to the open questions in
@@ -107,7 +101,11 @@ Reviewer notes left open on merged PRs, kept here so they are not lost:
   https check (GRW-3).
 - A table column mixing dates and text reads dates as Excel serial numbers (GRW-2).
 - A damaged snapshot stops the run rather than warning (GRW-8).
-- Several helpers repeat tag-parsing code and could be merged in a tidy-up card.
+- Several helpers repeat tag-parsing code, folder names and the default date format; they
+  could be shared in a tidy-up card.
+- `grw_render()` prints nothing before a REDCap download, and engine errors name internal
+  helpers (GRW-10).
+- A plural in the duplicate-key error in `R/docx-rows.R` is always singular (GRW-10).
 
 ## Workflow
 
