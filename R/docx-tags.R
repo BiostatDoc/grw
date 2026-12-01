@@ -1,6 +1,14 @@
+tag_name_pattern <- "[A-Za-z][A-Za-z0-9_]*"
+
 tag_pattern <- paste0(
   "\\{\\{\\s*",
-  "[A-Za-z][A-Za-z0-9_]*(?:\\.[A-Za-z][A-Za-z0-9_]*)?",
+  tag_name_pattern, "(?:\\.", tag_name_pattern, ")?",
+  "\\s*\\}\\}"
+)
+
+fill_pattern <- paste0(
+  "\\{\\{\\s*",
+  tag_name_pattern, "(?:\\[[^\\]{}]*\\])?(?:\\.", tag_name_pattern, ")?",
   "\\s*\\}\\}"
 )
 
