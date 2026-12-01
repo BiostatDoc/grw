@@ -57,3 +57,31 @@ replace_paragraph_runs <- function(doc, contains, runs_xml) {
   }
   invisible(doc)
 }
+
+table_rows <- function(doc) {
+  body <- officer::docx_body_xml(doc)
+  rows <- xml2::xml_find_all(body, ".//w:tr")
+  lapply(rows, \(row) {
+    cells <- xml2::xml_find_all(row, "w:tc")
+    vapply(
+      cells,
+      \(cell) paste(xml2::xml_text(xml2::xml_find_all(cell, ".//w:t")), collapse = ""),
+      character(1)
+    )
+  })
+}
+
+add_cell_formatting <- function(row) {
+  w <- "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+  for (cell in xml2::xml_find_all(row, "w:tc")) {
+    xml2::xml_remove(xml2::xml_find_all(cell, "w:tcPr"))
+    shading <- xml2::read_xml(sprintf('<w:tcPr xmlns:w="%s"><w:shd w:fill="DDDDDD"/></w:tcPr>', w))
+    xml2::xml_add_child(cell, shading, .where = 0)
+    for (run in xml2::xml_find_all(cell, ".//w:r")) {
+      xml2::xml_remove(xml2::xml_find_all(run, "w:rPr"))
+      bold <- xml2::read_xml(sprintf('<w:rPr xmlns:w="%s"><w:b/></w:rPr>', w))
+      xml2::xml_add_child(run, bold, .where = 0)
+    }
+  }
+  invisible(row)
+}
