@@ -47,3 +47,16 @@ check_keys <- function(keys, sheet, column, call = rlang::caller_env()) {
     )
   }
 }
+
+check_period <- function(
+  period,
+  arg = rlang::caller_arg(period),
+  call = rlang::caller_env()
+) {
+  if (!inherits(period, "grw_period")) {
+    cli::cli_abort(
+      "{.arg {arg}} must be a {.cls grw_period} from {.fn report_period}.",
+      call = call
+    )
+  }
+}
