@@ -26,6 +26,7 @@ A tibble with one row per record, event and repeat instance.
 }
 \description{
 Reads the project's API address and token from environment variables, then
-downloads every record. Any failed attempt is retried, waiting longer after
+downloads every record, with its data access group in \code{redcap_data_access_group}.
+Any failed attempt is retried, waiting longer after
 each failure. The token is replaced by \verb{[redacted]} in messages, warnings and errors.
 }

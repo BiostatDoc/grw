@@ -47,14 +47,19 @@ load_study_metrics <- function(study_dir, call = rlang::caller_env()) {
   metrics_env$study_metrics
 }
 
-run_study_metrics <- function(study_metrics, rc, period, ae_body_system,
+run_study_metrics <- function(study_metrics, rc, period, workbook,
                               call = rlang::caller_env()) {
-  result <- if ("ae_body_system" %in% names(formals(study_metrics))) {
-    study_metrics(rc, period, ae_body_system = ae_body_system)
-  } else {
-    study_metrics(rc, period)
-  }
-  check_metrics_result(result, call)
+  optional <- intersect(c("ae_body_system", "workbook"), names(formals(study_metrics)))
+  arguments <- rlang::syms(purrr::set_names(optional))
+  metrics_call <- rlang::call2("study_metrics", quote(rc), quote(period), !!!arguments)
+  scope <- rlang::env(
+    study_metrics = study_metrics,
+    rc = rc,
+    period = period,
+    ae_body_system = workbook$ae_body_system,
+    workbook = workbook
+  )
+  check_metrics_result(eval(metrics_call, scope), call)
 }
 
 check_metrics_result <- function(result, call) {

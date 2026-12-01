@@ -347,3 +347,62 @@ test_that("grw_render explains how to fix template tags", {
 
   expect_match(message, "{{TABLE.field}}", fixed = TRUE)
 })
+
+test_that("grw_render passes the workbook to study_metrics when asked", {
+  cases <- list(
+    list(
+      label = "workbook only",
+      signature = "study_metrics <- function(rc, period, workbook) {",
+      label_value = "paste(period$label, workbook$values$STUDY_NAME),",
+      expected = "Reporting period: June 2026 Example Trial"
+    ),
+    list(
+      label = "workbook and ae_body_system",
+      signature = "study_metrics <- function(rc, period, ae_body_system, workbook) {",
+      label_value = "paste(period$label, workbook$tables$AMEND$.key[[1]], ncol(ae_body_system)),",
+      expected = "Reporting period: June 2026 v1 3"
+    ),
+    list(
+      label = "workbook with a default",
+      signature = "study_metrics <- function(rc, period, workbook = NULL) {",
+      label_value = "paste(period$label, is.null(workbook)),",
+      expected = "Reporting period: June 2026 FALSE"
+    ),
+    list(
+      label = "dots only",
+      signature = "study_metrics <- function(rc, period, ...) {",
+      label_value = "paste(period$label, ...length()),",
+      expected = "Reporting period: June 2026 0"
+    )
+  )
+
+  for (case in cases) {
+    study <- local_example_study()
+    replace_metrics_line(study, "study_metrics <- function(rc, period) {", case$signature)
+    replace_metrics_line(
+      study,
+      "PERIOD_LABEL = period$label,",
+      paste("PERIOD_LABEL =", case$label_value)
+    )
+
+    texts <- report_texts(render_quietly(study, 6))
+
+    expect_true(case$expected %in% texts, info = case$label)
+  }
+})
+
+test_that("grw_render keeps REDCap data out of errors from study_metrics", {
+  study <- local_example_study()
+  replace_metrics_line(
+    study,
+    "study_metrics <- function(rc, period) {",
+    "study_metrics <- function(rc, period, workbook) {
+  stop(\"metrics failed\")"
+  )
+
+  error <- tryCatch(render_quietly(study, 6), error = identity)
+
+  call_text <- paste(deparse(conditionCall(error)), collapse = " ")
+  expect_match(conditionMessage(error), "metrics failed")
+  expect_identical(call_text, "study_metrics(rc, period, workbook = workbook)")
+})

@@ -20,7 +20,7 @@ This writes `path/to/study/output/study_2026-06.docx` and saves this month's val
 study/
   template.docx    the Word template, with tags
   study.xlsx       values typed by hand (see below)
-  metrics.R        defines study_metrics(rc, period), computing values from REDCap
+  metrics.R        defines study_metrics(rc, period, ...), computing values from REDCap
   .Renviron        REDCAP_URI and REDCAP_TOKEN, read only while downloading REDCap
                    (never share or commit this file)
   snapshots/       created by grw: one CSV of report values per month
@@ -36,7 +36,10 @@ systems.
 
 `metrics.R` returns `list(values = list(...), tables = list(...))`, with one value per key. A
 metric value or table replaces a workbook one with the same name, with a warning. If
-`study_metrics()` has an `ae_body_system` argument, it receives that sheet. `metrics.R` is
+`study_metrics()` has an `ae_body_system` argument, it receives that sheet. If it has a
+`workbook` argument, it receives the whole workbook (`values`, `colors`, `tables` and
+`ae_body_system`), for example to read hand-typed tables. REDCap downloads
+include each record's data access group in `redcap_data_access_group`. `metrics.R` is
 ordinary R code run on your computer, so only use one you trust.
 
 ### Tags

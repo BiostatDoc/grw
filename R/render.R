@@ -33,7 +33,7 @@ grw_render <- function(
   workbook <- read_study_workbook(file.path(study_dir, "study.xlsx"))
   study_metrics <- load_study_metrics(study_dir)
   rc <- redcap_data %||% fetch_study_redcap(study_dir, uri_env, token_env)
-  metrics <- run_study_metrics(study_metrics, rc, period, workbook$ae_body_system)
+  metrics <- run_study_metrics(study_metrics, rc, period, workbook)
 
   values <- merge_with_warning(workbook$values, metrics$values, "value")
   tables <- merge_with_warning(workbook$tables, metrics$tables, "table")
