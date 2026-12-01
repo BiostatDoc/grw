@@ -61,7 +61,7 @@ Jira cards in project GRW; each card is one pull request.
 | GRW-8 | Snapshots and `flag_red()` | Done | #10 |
 | GRW-9 | Made-up example study in `inst/example-study/` | Done | #11 |
 | GRW-10 | `grw_render()` orchestrator, end-to-end test, README usage | Done | #13 |
-| GRW-19 | `fetch_redcap()` exports data access groups; `study_metrics()` can receive the workbook | To do | |
+| GRW-19 | `fetch_redcap()` exports data access groups; `study_metrics()` can receive the workbook | Done | #14 |
 
 Scaffold and tooling: PR #1 (package scaffold) and PR #2 (man pages and `document` step in
 `make pre-pr`).
@@ -89,7 +89,7 @@ be regenerated if the original changes; its tag list is saved next to it.
 |---|---|---|
 | GRW-11 | Retag the study's Word template into one `template.docx` that follows the tag rules above | Done |
 | GRW-12 | Build the study's `study.xlsx` from its existing settings | To do |
-| GRW-13 | Study `metrics.R` setup, shared helpers, made-up test data, screen failures | To do (after GRW-19) |
+| GRW-13 | Study `metrics.R` setup, shared helpers, made-up test data, screen failures | To do |
 | GRW-14 | Sites and enrollment | To do |
 | GRW-15 | Summary metrics and off study | To do |
 | GRW-16 | Visit metrics and first/last participant | To do |
