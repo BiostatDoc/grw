@@ -8,3 +8,4 @@
 ^LICENSE$
 ^.*\.Rproj$
 ^\.Rproj\.user$
+^data-raw$
