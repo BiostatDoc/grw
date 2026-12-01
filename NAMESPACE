@@ -3,6 +3,7 @@
 export(checkbox_any)
 export(count_in_period)
 export(fetch_redcap)
+export(find_tags)
 export(first_date)
 export(format_value)
 export(grw_version)
