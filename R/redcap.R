@@ -1,7 +1,8 @@
 #' Download all records from a REDCap project
 #'
 #' Reads the project's API address and token from environment variables, then
-#' downloads every record. Any failed attempt is retried, waiting longer after
+#' downloads every record, with its data access group in `redcap_data_access_group`.
+#' Any failed attempt is retried, waiting longer after
 #' each failure. The token is replaced by `[redacted]` in messages, warnings and errors.
 #'
 #' @param uri_env Name of the environment variable that holds the REDCap API address.
@@ -49,7 +50,12 @@ fetch_redcap <- function(
 
 read_redacting_warnings <- function(uri, token) {
   withCallingHandlers(
-    REDCapR::redcap_read(redcap_uri = uri, token = token, verbose = FALSE),
+    REDCapR::redcap_read(
+      redcap_uri = uri,
+      token = token,
+      verbose = FALSE,
+      export_data_access_groups = TRUE
+    ),
     warning = function(w) {
       cli::cli_warn("{text}", .envir = rlang::env(text = redact(conditionMessage(w), token)))
       invokeRestart("muffleWarning")

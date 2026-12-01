@@ -239,3 +239,12 @@ test_that("fetch_redcap redacts the token from warnings", {
   expect_match(warnings, "[redacted]", fixed = TRUE)
   expect_false(grepl("fake-token", warnings, fixed = TRUE))
 })
+
+test_that("fetch_redcap asks REDCap for data access groups", {
+  local_redcap_credentials()
+  calls <- local_redcap_responses(list(success))
+
+  fetch_redcap(wait = no_wait)
+
+  expect_true(calls$args[[1]]$export_data_access_groups)
+})
