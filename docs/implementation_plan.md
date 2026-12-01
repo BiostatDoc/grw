@@ -81,10 +81,12 @@ Scaffold and tooling: PR #1 (package scaffold) and PR #2 (man pages and `documen
 These cards work in the private study folder, not in this repo, so they have no pull request.
 `grw_render()` stops on any tag with no value, so a full study render needs GRW-13 to GRW-18;
 until then GRW-11 and GRW-12 are checked with `find_tags()` and `read_study_workbook()`.
+The template is rebuilt from the funder's original by a script in the study folder, so it can
+be regenerated if the original changes; its tag list is saved next to it.
 
 | Card | What it covers | Status |
 |---|---|---|
-| GRW-11 | Retag the study's Word template into one `template.docx` that follows the tag rules above | To do |
+| GRW-11 | Retag the study's Word template into one `template.docx` that follows the tag rules above | Done |
 | GRW-12 | Build the study's `study.xlsx` from its existing settings | To do |
 | GRW-13 to GRW-18 | The study's `metrics.R`, one card per report section | Not yet written |
 
