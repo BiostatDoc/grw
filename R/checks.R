@@ -60,3 +60,18 @@ check_period <- function(
     )
   }
 }
+
+check_named_values <- function(
+  values,
+  arg = rlang::caller_arg(values),
+  call = rlang::caller_env()
+) {
+  tags <- names(values)
+  named <- !is.null(tags) && !anyNA(tags) && all(tags != "") && anyDuplicated(tags) == 0
+  if (!is.character(values) || !named) {
+    cli::cli_abort(
+      "{.arg {arg}} must be a character vector with a unique, non-blank name for every value.",
+      call = call
+    )
+  }
+}
