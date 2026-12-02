@@ -93,12 +93,15 @@ be regenerated if the original changes; its tag list is saved next to it.
 | GRW-14 | Sites and enrollment | Done |
 | GRW-15 | Summary metrics and off study | Done |
 | GRW-16 | Visit metrics and first/last participant | Done |
-| GRW-17 | Adverse events | To do (waits on REDCap form changes) |
+| GRW-17 | Adverse events | Done |
 | GRW-18 | Protocol deviations | To do (waits on a new REDCap field) |
 | GRW-20 | Reporting month, reporting date and first-participant milestone computed in `metrics.R` | Done |
+| GRW-21 | Remaining serious adverse event categories | To do (waits on new REDCap fields) |
 
 The REDCap manager answered the open questions on 2026-12-01; the metric definitions draft
-holds the agreed rules. GRW-17 and GRW-18 wait on REDCap form changes. Values typed by hand
+holds the agreed rules. GRW-17 shipped with the two serious adverse event categories REDCap
+has today; GRW-21 adds the rest once the fields exist. GRW-18 waits on a REDCap form change.
+Values typed by hand
 that the metrics read (such as anticipated dates and IRB report dates) live in table sheets,
 so the render does not warn about them as unused values.
 
