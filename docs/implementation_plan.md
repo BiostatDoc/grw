@@ -91,7 +91,7 @@ be regenerated if the original changes; its tag list is saved next to it.
 | GRW-12 | Build the study's `study.xlsx` from its existing settings | To do |
 | GRW-13 | Study `metrics.R` setup, shared helpers, made-up test data, screen failures | Done |
 | GRW-14 | Sites and enrollment | Done |
-| GRW-15 | Summary metrics and off study | To do |
+| GRW-15 | Summary metrics and off study | Done |
 | GRW-16 | Visit metrics and first/last participant | To do |
 | GRW-17 | Adverse events | To do (waits on REDCap form changes) |
 | GRW-18 | Protocol deviations | To do (waits on a new REDCap field) |
