@@ -247,3 +247,116 @@ test_that("fill_tags fills tags in table cells", {
     c("Site", "Event", "North", "Headache")
   )
 })
+
+test_that("fill_tags sets MS Gothic on check box values", {
+  on <- intToUtf8(0x2612L)
+  off <- intToUtf8(0x2610L)
+  arial <- '<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="20"/>'
+  cases <- list(
+    list(
+      label = "no run properties",
+      run = "<w:r><w:t>{{BOX}}</w:t></w:r>",
+      value = on,
+      red = FALSE,
+      gothic = TRUE,
+      first = "rFonts"
+    ),
+    list(
+      label = "arial replaced",
+      run = sprintf("<w:r><w:rPr>%s</w:rPr><w:t>{{BOX}}</w:t></w:r>", arial),
+      value = off,
+      red = FALSE,
+      gothic = TRUE,
+      first = "rFonts"
+    ),
+    list(
+      label = "after style",
+      run = sprintf(
+        '<w:r><w:rPr><w:rStyle w:val="Strong"/>%s</w:rPr><w:t>{{BOX}}</w:t></w:r>',
+        arial
+      ),
+      value = on,
+      red = FALSE,
+      gothic = TRUE,
+      first = "rStyle"
+    ),
+    list(
+      label = "red",
+      run = sprintf("<w:r><w:rPr>%s</w:rPr><w:t>{{BOX}}</w:t></w:r>", arial),
+      value = on,
+      red = TRUE,
+      gothic = TRUE,
+      first = "rFonts"
+    ),
+    list(
+      label = "box with text",
+      run = sprintf("<w:r><w:rPr>%s</w:rPr><w:t>{{BOX}}</w:t></w:r>", arial),
+      value = paste(on, "Yes"),
+      red = FALSE,
+      gothic = FALSE,
+      first = "rFonts"
+    )
+  )
+
+  for (case in cases) {
+    doc <- officer::body_add_par(officer::read_docx(), "placeholder")
+    replace_paragraph_runs(doc, "placeholder", case$run)
+
+    fill_tags(officer::docx_body_xml(doc), c(BOX = case$value), c(BOX = case$red))
+
+    properties <- xml2::xml_find_first(runs_with_text(doc, case$value)[[1]], "w:rPr")
+    fonts <- xml2::xml_find_all(properties, "w:rFonts")
+    font_attrs <- xml2::xml_attrs(fonts[[1]])
+    expected_font <- if (case$gothic) "MS Gothic" else "Arial"
+    expect_length(fonts, 1)
+    expect_identical(unname(font_attrs[["ascii"]]), expected_font, info = case$label)
+    expect_identical(unname(font_attrs[["hAnsi"]]), expected_font, info = case$label)
+    expect_identical(
+      xml2::xml_name(xml2::xml_children(properties))[[1]],
+      case$first,
+      info = case$label
+    )
+    if (case$gothic) {
+      expect_identical(unname(font_attrs[["eastAsia"]]), "MS Gothic", info = case$label)
+      expect_identical(unname(font_attrs[["cs"]]), "MS Gothic", info = case$label)
+      expect_identical(unname(font_attrs[["hint"]]), "eastAsia", info = case$label)
+    }
+    if (case$label == "after style") {
+      expect_identical(
+        xml2::xml_name(xml2::xml_children(properties))[[2]],
+        "rFonts",
+        info = case$label
+      )
+    }
+    if (grepl("Arial", case$run, fixed = TRUE)) {
+      size <- xml2::xml_attr(xml2::xml_find_first(properties, "w:sz"), "val")
+      expect_identical(size, "20", info = case$label)
+    }
+    expected_color <- if (case$red) "FF0000" else NA_character_
+    expect_identical(
+      run_color(runs_with_text(doc, case$value)[[1]]),
+      expected_color,
+      info = case$label
+    )
+  }
+})
+
+test_that("fill_tags keeps the template font on text around a check box", {
+  arial <- '<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>'
+  doc <- officer::body_add_par(officer::read_docx(), "placeholder")
+  replace_paragraph_runs(
+    doc,
+    "placeholder",
+    sprintf("<w:r><w:rPr>%s</w:rPr><w:t>Before {{BOX}} after</w:t></w:r>", arial)
+  )
+
+  fill_tags(officer::docx_body_xml(doc), c(BOX = intToUtf8(0x2612L)), c(BOX = FALSE))
+
+  run_font <- function(text) {
+    run <- runs_with_text(doc, text)[[1]]
+    xml2::xml_attr(xml2::xml_find_first(run, "w:rPr/w:rFonts"), "ascii")
+  }
+  expect_identical(run_font("Before"), "Arial")
+  expect_identical(run_font(intToUtf8(0x2612L)), "MS Gothic")
+  expect_identical(run_font("after"), "Arial")
+})
