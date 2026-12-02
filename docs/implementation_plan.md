@@ -88,13 +88,14 @@ be regenerated if the original changes; its tag list is saved next to it.
 | Card | What it covers | Status |
 |---|---|---|
 | GRW-11 | Retag the study's Word template into one `template.docx` that follows the tag rules above | Done |
-| GRW-12 | Build the study's `study.xlsx` from its existing settings | To do |
+| GRW-12 | Build the study's `study.xlsx` from its existing settings | Done |
 | GRW-13 | Study `metrics.R` setup, shared helpers, made-up test data, screen failures | Done |
 | GRW-14 | Sites and enrollment | Done |
 | GRW-15 | Summary metrics and off study | Done |
 | GRW-16 | Visit metrics and first/last participant | Done |
 | GRW-17 | Adverse events | To do (waits on REDCap form changes) |
 | GRW-18 | Protocol deviations | To do (waits on a new REDCap field) |
+| GRW-20 | Reporting month, reporting date and first-participant milestone computed in `metrics.R` | To do |
 
 The REDCap manager answered the open questions on 2026-12-01; the metric definitions draft
 holds the agreed rules. GRW-17 and GRW-18 wait on REDCap form changes. Values typed by hand
