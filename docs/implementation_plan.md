@@ -90,7 +90,7 @@ be regenerated if the original changes; its tag list is saved next to it.
 | GRW-11 | Retag the study's Word template into one `template.docx` that follows the tag rules above | Done |
 | GRW-12 | Build the study's `study.xlsx` from its existing settings | To do |
 | GRW-13 | Study `metrics.R` setup, shared helpers, made-up test data, screen failures | Done |
-| GRW-14 | Sites and enrollment | To do |
+| GRW-14 | Sites and enrollment | Done |
 | GRW-15 | Summary metrics and off study | To do |
 | GRW-16 | Visit metrics and first/last participant | To do |
 | GRW-17 | Adverse events | To do (waits on REDCap form changes) |
