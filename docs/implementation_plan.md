@@ -80,8 +80,8 @@ Scaffold and tooling: PR #1 (package scaffold) and PR #2 (man pages and `documen
 ## Study cards (private study folder)
 
 These cards work in the private study folder, not in this repo, so they have no pull request.
-`grw_render()` stops on any tag with no value, so a full study render needs GRW-13 to GRW-18;
-until then GRW-11 and GRW-12 are checked with `find_tags()` and `read_study_workbook()`.
+`grw_render()` stops on any tag with no value, so a full study render needed GRW-13 to GRW-18.
+With those done, the study's report renders end to end (first checked for November 2026).
 The template is rebuilt from the funder's original by a script in the study folder, so it can
 be regenerated if the original changes; its tag list is saved next to it.
 
@@ -94,14 +94,13 @@ be regenerated if the original changes; its tag list is saved next to it.
 | GRW-15 | Summary metrics and off study | Done |
 | GRW-16 | Visit metrics and first/last participant | Done |
 | GRW-17 | Adverse events | Done |
-| GRW-18 | Protocol deviations | To do (waits on a new REDCap field) |
+| GRW-18 | Protocol deviations | Done |
 | GRW-20 | Reporting month, reporting date and first-participant milestone computed in `metrics.R` | Done |
 | GRW-21 | Remaining serious adverse event categories | To do (waits on new REDCap fields) |
 
 The REDCap manager answered the open questions on 2026-12-01; the metric definitions draft
 holds the agreed rules. GRW-17 shipped with the two serious adverse event categories REDCap
-has today; GRW-21 adds the rest once the fields exist. GRW-18 waits on a REDCap form change.
-Values typed by hand
+has today; GRW-21 adds the rest once the fields exist. Values typed by hand
 that the metrics read (such as anticipated dates and IRB report dates) live in table sheets,
 so the render does not warn about them as unused values.
 
