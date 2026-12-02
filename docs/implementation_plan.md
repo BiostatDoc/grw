@@ -95,7 +95,7 @@ be regenerated if the original changes; its tag list is saved next to it.
 | GRW-16 | Visit metrics and first/last participant | Done |
 | GRW-17 | Adverse events | To do (waits on REDCap form changes) |
 | GRW-18 | Protocol deviations | To do (waits on a new REDCap field) |
-| GRW-20 | Reporting month, reporting date and first-participant milestone computed in `metrics.R` | To do |
+| GRW-20 | Reporting month, reporting date and first-participant milestone computed in `metrics.R` | Done |
 
 The REDCap manager answered the open questions on 2026-12-01; the metric definitions draft
 holds the agreed rules. GRW-17 and GRW-18 wait on REDCap form changes. Values typed by hand
