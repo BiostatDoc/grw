@@ -1,5 +1,9 @@
 new_value_color <- "FF0000"
 
+check_box_font <- "MS Gothic"
+
+check_box_characters <- c(intToUtf8(0x2610L), intToUtf8(0x2612L))
+
 properties_after_color <- c(
   "spacing", "w", "kern", "position", "sz", "szCs", "highlight", "u", "effect",
   "bdr", "shd", "fitText", "vertAlign", "rtl", "cs", "em", "lang",
@@ -59,6 +63,9 @@ add_segment_runs <- function(run, anchor, segments, values, red) {
       next
     }
     anchor <- add_text_run(run, anchor, text)
+    if (is_tag && text %in% check_box_characters) {
+      set_check_box_font(anchor)
+    }
     if (is_tag && isTRUE(red[segments$name[[i]]][[1]])) {
       set_red(anchor)
     }
@@ -119,11 +126,36 @@ add_text_run <- function(run, anchor, text) {
   new_run
 }
 
-set_red <- function(run) {
+run_properties <- function(run) {
   properties <- xml2::xml_find_first(run, "w:rPr")
   if (inherits(properties, "xml_missing")) {
     properties <- xml2::xml_add_child(run, "w:rPr", .where = 0)
   }
+  properties
+}
+
+set_check_box_font <- function(run) {
+  properties <- run_properties(run)
+  xml2::xml_remove(xml2::xml_find_all(properties, "w:rFonts"))
+
+  style <- xml2::xml_find_first(properties, "w:rStyle")
+  fonts <- if (inherits(style, "xml_missing")) {
+    xml2::xml_add_child(properties, "w:rFonts", .where = 0)
+  } else {
+    xml2::xml_add_sibling(style, "w:rFonts", .where = "after")
+  }
+  xml2::xml_set_attrs(fonts, c(
+    "w:ascii" = check_box_font,
+    "w:eastAsia" = check_box_font,
+    "w:hAnsi" = check_box_font,
+    "w:cs" = check_box_font,
+    "w:hint" = "eastAsia"
+  ))
+  invisible(run)
+}
+
+set_red <- function(run) {
+  properties <- run_properties(run)
   xml2::xml_remove(xml2::xml_find_all(properties, "w:color"))
 
   existing <- xml2::xml_children(properties)
