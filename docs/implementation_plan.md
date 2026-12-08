@@ -96,11 +96,12 @@ be regenerated if the original changes; its tag list is saved next to it.
 | GRW-17 | Adverse events | Done |
 | GRW-18 | Protocol deviations | Done |
 | GRW-20 | Reporting month, reporting date and first-participant milestone computed in `metrics.R` | Done |
-| GRW-21 | Remaining serious adverse event categories | To do (waits on new REDCap fields) |
+| GRW-21 | Remaining serious adverse event categories | Done (no change needed) |
 
 The REDCap manager answered the open questions on 2026-12-01; the metric definitions draft
 holds the agreed rules. GRW-17 shipped with the two serious adverse event categories REDCap
-has today; GRW-21 adds the rest once the fields exist. Values typed by hand
+has today. GRW-21 closed without new fields: the listing already includes every grade 3 or
+higher event, and an entry that is not serious is removed by hand. Values typed by hand
 that the metrics read (such as anticipated dates and IRB report dates) live in table sheets,
 so the render does not warn about them as unused values.
 
