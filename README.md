@@ -67,6 +67,11 @@ study folder outside any git repository, and don't open or save snapshots in Exc
 change dates and numbers, which makes those values red next month; grw stops if a snapshot
 loses its columns or repeats a tag.
 
+## Specification
+
+`docs/Specification.md` says what grw must do. The original specification has moved to
+`c:/Users/James/codespec/old-grw`, outside this repo.
+
 ## Development
 
 ```sh
