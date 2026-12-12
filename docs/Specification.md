@@ -6,6 +6,10 @@ must do.
 
 Last updated: 2026-12-12
 
+The original specification and earlier study material moved to
+`c:/Users/James/codespec/old-grw`. That folder is outside this repo, so this file is now the
+only specification kept with the code.
+
 ## 1. Purpose
 
 grw is an R package that fills a tagged Word template with values from REDCap and from one
@@ -202,3 +206,4 @@ examples use only made-up data.
 | Date | Change |
 |---|---|
 | 2026-12-12 | Specification recreated from the implementation plan, README and code. |
+| 2026-12-12 | Noted that the original specification moved to `c:/Users/James/codespec/old-grw`. |

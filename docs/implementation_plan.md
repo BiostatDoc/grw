@@ -1,6 +1,9 @@
 # grw implementation plan
 
-Last updated: 2026-12-01
+Last updated: 2026-12-12
+
+The original specification moved to `c:/Users/James/codespec/old-grw`. The current one is
+`docs/Specification.md`.
 
 grw fills a tagged Word template with values from REDCap and from one Excel workbook, and
 prints new or changed values in red. It is built for a monthly clinical trial safety and
