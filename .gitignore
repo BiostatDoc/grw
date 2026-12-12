@@ -12,3 +12,4 @@ renv/local/
 inst/doc
 *.tar.gz
 *.Rcheck/
+*.html
